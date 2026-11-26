@@ -9,18 +9,18 @@ export default function Header() {
 
   const navigation = [
     { name: 'Home', href: '/' },
-    { name: 'Chi sono', href: '/about' },
-    { name: 'Competenze', href: '/portfolio' },
+    { name: 'Profilo', href: '/about' },
+    { name: 'Portfolio', href: '/portfolio' },
     { name: 'Contatti', href: '/contact' },
   ]
 
   return (
-    <header className="bg-white shadow-sm border-b sticky top-0 z-50">
+    <header className="bg-[#f7f8f3]/95 backdrop-blur border-b border-primary-900/10 sticky top-0 z-50">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="w-9 h-9 bg-primary-700 text-white rounded-lg flex items-center justify-center font-bold text-sm tracking-wide">
+              <span className="w-9 h-9 bg-primary-900 text-accent rounded-full flex items-center justify-center font-bold text-sm tracking-wide">
                 FL
               </span>
               <span className="font-semibold text-gray-900 hidden sm:block">Francesco Lucignano</span>

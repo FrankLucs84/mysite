@@ -5,13 +5,13 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-gray-50 border-t">
+    <footer className="bg-primary-900 text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <Link href="/" className="flex items-center gap-2 mb-3">
-              <span className="w-9 h-9 bg-primary-700 text-white rounded-lg flex items-center justify-center font-bold text-sm">FL</span>
-              <span className="font-semibold text-gray-900">Francesco Lucignano</span>
+              <span className="w-9 h-9 bg-accent text-primary-900 rounded-full flex items-center justify-center font-bold text-sm">FL</span>
+              <span className="font-semibold text-white">Francesco Lucignano</span>
             </Link>
             <p className="text-gray-500 text-sm leading-relaxed">
               PMO | ICT | Business Analyst.<br />
