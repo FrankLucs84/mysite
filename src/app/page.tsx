@@ -56,9 +56,9 @@ export default function Home() {
                 Sono Francesco Lucignano. Guida progetti, collego strategia e delivery e porto struttura nei processi ICT.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/portfolio" className="btn-primary">
+                <a href="https://franklucs84.github.io/reporting-metabase/" target="_blank" rel="noopener noreferrer" className="btn-primary">
                   Esplora il portfolio <ArrowDownRight className="ml-2 h-5 w-5" />
-                </Link>
+                </a>
                 <a href="https://www.linkedin.com/in/francescolucignano84/" target="_blank" rel="noreferrer" className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/30 hover:border-accent hover:text-accent" aria-label="LinkedIn">
                   <Linkedin className="h-5 w-5" />
                 </a>
