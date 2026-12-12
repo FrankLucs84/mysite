@@ -28,9 +28,27 @@ const topics: [RegExp, string][] = [
   [/\b(chi e|chi sei|profilo|info|informazioni|presentati|parlami|raccontami|cv|curriculum|ruolo|pmo|maurelli|lavor[oai]|azienda|occup\w*|cosa fa|cosa fai)\b/, 'Francesco Lucignano è Head of PMO in Maurelli Group a Napoli da gennaio 2026. Ha oltre 15 anni di esperienza e coordina 11 progetti ICT e 21 persone.'],
 ]
 
-export function answer(question: string): Answer {
+const birth = { year: 1984, month: 10, day: 26 }
+const italianDate = new Intl.DateTimeFormat('it-IT', {
+  timeZone: 'Europe/Rome', year: 'numeric', month: 'numeric', day: 'numeric',
+})
+
+function ageOn(date: Date) {
+  const [day, month, year] = italianDate.format(date).split('/').map(Number)
+  const beforeBirthday = month < birth.month || (month === birth.month && day < birth.day)
+  return year - birth.year - Number(beforeBirthday)
+}
+
+export function answer(question: string, today = new Date()): Answer {
   const q = question.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
   if (/\b(contatt\w*|recapit\w*|e ?mail|posta|scriv\w*|telefon\w*|numero|cellulare|chiam\w*|linkedin|github|social|collabor\w*)\b/.test(q)) return contacts
+  if (/\b(quanti anni|eta|anni ha|anni hai)\b/.test(q) &&
+      !/\b(da quanti|esperienz\w*|carriera|lavor\w*|pmo|maurelli|settore|azienda)\b/.test(q)) {
+    return { text: 'Francesco ha ' + ageOn(today) + ' anni.' }
+  }
+  if (/\b(quando (e |sei )?nato|data di nascita|compleanno)\b/.test(q)) {
+    return { text: 'Francesco è nato il ' + birth.day + ' ottobre ' + birth.year + '.' }
+  }
   const match = topics.find(([pattern]) => pattern.test(q))
   if (match) return { text: match[1] }
   if (/^(ciao|salve|buongiorno|buonasera|hey)$/.test(q)) return { text: 'Ciao! Cosa vuoi sapere su Francesco?' }
