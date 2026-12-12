@@ -3,7 +3,10 @@
 import { useState } from 'react'
 import { Mail, MapPin, Phone, Linkedin, Github, Send } from 'lucide-react'
 
+const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim()
+
 export default function ContactPage() {
+  const [sending, setSending] = useState(false)
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
   const [submitMessage, setSubmitMessage] = useState('')
 
@@ -12,8 +15,29 @@ export default function ContactPage() {
     setFormData(prev => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (sending || new FormData(e.currentTarget).get('botcheck')) return
+    if (accessKey) {
+      setSending(true)
+      setSubmitMessage('Invio in corso…')
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: accessKey, ...formData }),
+          signal: AbortSignal.timeout(20000),
+        })
+        if (!response.ok || (await response.json()).success !== true) throw new Error()
+        setSubmitMessage('Messaggio inviato. Grazie per avermi scritto!')
+        setFormData({ name: '', email: '', subject: '', message: '' })
+      } catch {
+        setSubmitMessage('Invio non confermato. Riprova oppure scrivi a francesco.lucignano@gmail.com.')
+      } finally {
+        setSending(false)
+      }
+      return
+    }
     const { name, email, subject, message } = formData
     const body = [message, '', name, email].join('\r\n')
     setSubmitMessage('Completa l\'invio nella tua app di posta. Se non si apre, copia il messaggio e scrivi a francesco.lucignano@gmail.com.')
@@ -38,9 +62,13 @@ export default function ContactPage() {
           <div className="lg:col-span-3 bg-white rounded-xl shadow-sm border border-gray-100 p-8">
             <h2 className="text-xl font-bold text-gray-900 mb-6">Invia un messaggio</h2>
 
-            <p className="mb-4 text-sm">Prepara una bozza e inviala dalla tua app di posta.</p>
+            <p className="mb-4 text-sm">{accessKey ? (
+              <>Web3Forms inoltra nome, email, oggetto e messaggio a Francesco Lucignano per rispondere alla tua richiesta. <a className="underline" href="https://web3forms.com/privacy" target="_blank" rel="noreferrer">Privacy di Web3Forms</a></>
+            ) : 'Prepara una bozza e inviala dalla tua app di posta.'}</p>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form method="post" onSubmit={handleSubmit} className="space-y-5">
+              <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
+              <fieldset disabled={sending} className="min-w-0 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Nome *</label>
@@ -103,8 +131,9 @@ export default function ContactPage() {
                 className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Send aria-hidden="true" className="h-4 w-4 mr-2" />
-                Apri app di posta
+                {sending ? 'Invio in corso…' : accessKey ? 'Invia messaggio' : 'Apri app di posta'}
               </button>
+              </fieldset>
               <p role="status" className="text-sm text-gray-800">{submitMessage}</p>
             </form>
           </div>
