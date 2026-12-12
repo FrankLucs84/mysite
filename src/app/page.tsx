@@ -78,7 +78,7 @@ export default function Home() {
           ].map(([value, label]) => (
             <div key={label} className="py-7 pr-4 sm:px-6">
               <div className="text-2xl font-bold tracking-tight text-primary-900 sm:text-3xl">{value}</div>
-              <div className="mt-1 text-xs font-bold uppercase tracking-wider text-primary-900/60">{label}</div>
+              <div className="mt-1 text-xs font-bold uppercase tracking-wider text-primary-900/90">{label}</div>
             </div>
           ))}
         </div>
@@ -144,7 +144,7 @@ export default function Home() {
       <section className="bg-accent py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center lg:px-10">
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-primary-900/60">Prossimo passo</p>
+            <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-primary-900/90">Prossimo passo</p>
             <h2 className="text-4xl font-bold tracking-tight text-primary-900">Costruiamo valore insieme.</h2>
           </div>
           <Link href="/contact" className="inline-flex items-center rounded-full bg-primary-900 px-6 py-3.5 font-bold text-white hover:bg-primary-800">

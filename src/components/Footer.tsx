@@ -13,14 +13,14 @@ export default function Footer() {
               <span className="w-9 h-9 bg-accent text-primary-900 rounded-full flex items-center justify-center font-bold text-sm">FL</span>
               <span className="font-semibold text-white">Francesco Lucignano</span>
             </Link>
-            <p className="text-gray-500 text-sm leading-relaxed">
+            <p className="text-gray-200 text-sm leading-relaxed">
               PMO | ICT | Business Analyst.<br />
               Specializzato in Project Management e soluzioni basate sull&apos;IA.
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-gray-900 tracking-wider uppercase mb-4">
+            <h3 className="text-sm font-semibold text-white tracking-wider uppercase mb-4">
               Navigazione
             </h3>
             <ul className="space-y-2">
@@ -30,7 +30,7 @@ export default function Footer() {
                 { name: 'Contatti', href: '/contact' },
               ].map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-gray-500 hover:text-primary-600 text-sm transition-colors">
+                  <Link href={link.href} className="text-gray-200 hover:text-accent text-sm transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -39,7 +39,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-gray-900 tracking-wider uppercase mb-4">
+            <h3 className="text-sm font-semibold text-white tracking-wider uppercase mb-4">
               Contatti
             </h3>
             <div className="flex gap-4">
@@ -47,7 +47,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/in/francescolucignano84/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 hover:text-primary-600 transition-colors"
+                className="text-gray-200 hover:text-accent transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-5 w-5" />
@@ -56,20 +56,20 @@ export default function Footer() {
                 href="https://github.com/FrankLucs84"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 hover:text-gray-900 transition-colors"
+                className="text-gray-200 hover:text-white transition-colors"
                 aria-label="GitHub"
               >
                 <Github className="h-5 w-5" />
               </a>
               <a
                 href="mailto:francesco.lucignano@gmail.com"
-                className="text-gray-500 hover:text-primary-600 transition-colors"
+                className="text-gray-200 hover:text-accent transition-colors"
                 aria-label="Email"
               >
                 <Mail className="h-5 w-5" />
               </a>
             </div>
-            <p className="text-gray-500 text-sm mt-3">
+            <p className="text-gray-200 text-sm mt-3">
               francesco.lucignano@gmail.com
             </p>
           </div>
