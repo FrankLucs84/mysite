@@ -42,10 +42,6 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
           <div className="grid items-end gap-12 lg:grid-cols-[1fr_360px]">
             <div>
-              <div className="mb-8 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.22em] text-accent">
-                <span className="h-px w-10 bg-accent" />
-                Portfolio 2026
-              </div>
               <h1 className="text-balance max-w-5xl text-6xl font-bold leading-[0.92] tracking-[-0.055em] sm:text-7xl lg:text-[104px]">
                 Progetti complessi.
                 <span className="block text-accent">Chiari risultati.</span>

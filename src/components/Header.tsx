@@ -10,7 +10,6 @@ export default function Header() {
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'Profilo', href: '/about' },
-    { name: 'Portfolio', href: '/portfolio' },
     { name: 'Contatti', href: '/contact' },
   ]
 
