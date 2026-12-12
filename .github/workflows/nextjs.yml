@@ -74,6 +74,8 @@ jobs:
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - run: npm run lint
+      - name: Test profile chat
+        run: node --experimental-strip-types --test tests/profileAnswers.test.mjs
       - name: Build with Next.js
         env:
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.NEXT_PUBLIC_WEB3FORMS_KEY || '6c77a605-6574-426e-a10f-1fcb5e82db58' }}

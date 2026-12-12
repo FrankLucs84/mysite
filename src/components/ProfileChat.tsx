@@ -39,7 +39,7 @@ export default function ProfileChat() {
           <div ref={log} role="log" aria-label="Conversazione" className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[#f7f8f3] p-4 leading-relaxed [overflow-wrap:anywhere]">
             <p className="rounded-2xl bg-white p-3">Ciao! Rispondo a domande sul CV e sui contatti di Francesco. Le domande restano in questo browser.</p>
             {questions.map((question, index) => {
-              const reply = answer(question)
+              const reply = answer(question, new Date(), questions[index - 1])
               return (
                 <div key={index} className="space-y-3">
                   <p className="ml-auto w-fit max-w-[90%] rounded-2xl bg-primary-900 px-4 py-2 text-white">{question}</p>
