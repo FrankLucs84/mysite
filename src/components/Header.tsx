@@ -47,6 +47,9 @@ export default function Header() {
 
           <div className="md:hidden">
             <button
+              aria-label="Menu principale"
+              aria-expanded={isMenuOpen}
+              aria-controls="menu-mobile"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="text-gray-600 hover:text-primary-700 p-2"
             >
@@ -55,8 +58,7 @@ export default function Header() {
           </div>
         </div>
 
-        {isMenuOpen && (
-          <div className="md:hidden border-t">
+        <div id="menu-mobile" hidden={!isMenuOpen} className="md:hidden border-t">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navigation.map((item) => (
                 <Link
@@ -70,7 +72,6 @@ export default function Header() {
               ))}
             </div>
           </div>
-        )}
       </nav>
     </header>
   )

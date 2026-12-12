@@ -20,8 +20,9 @@ export default function RootLayout({
     <html lang="it">
       <body className={inter.className}>
         <div className="min-h-screen flex flex-col">
+          <a href="#contenuto" className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:bg-white focus:p-4">Vai al contenuto</a>
           <Header />
-          <main className="flex-grow">
+          <main id="contenuto" tabIndex={-1} className="flex-grow scroll-mt-20">
             {children}
           </main>
           <Footer />

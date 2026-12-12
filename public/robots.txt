@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://franklucs84.github.io/mysite/sitemap.xml

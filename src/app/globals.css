@@ -51,3 +51,9 @@ body {
     @apply border border-white text-white hover:bg-white hover:text-primary-900 font-semibold py-2.5 px-5 rounded-lg transition-colors duration-200 inline-flex items-center justify-center;
   }
 }
+
+:focus-visible { outline: 3px solid #1976cb; outline-offset: 3px; }
+html { scroll-padding-top: 5rem; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .project-card:hover { transition: none; transform: none; }
+}

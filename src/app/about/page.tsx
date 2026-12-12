@@ -28,6 +28,12 @@ const experience = [
   },
 ]
 
+export const metadata = {
+  title: "Esperienza professionale – Francesco Lucignano",
+  description: "Percorso professionale e formazione di Francesco Lucignano, dal controllo di gestione alla direzione del PMO.",
+  alternates: { canonical: "https://franklucs84.github.io/mysite/about" },
+}
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-gray-50">
@@ -47,8 +53,8 @@ export default function AboutPage() {
                 <a href="mailto:francesco.lucignano@gmail.com" className="flex items-center gap-1 hover:text-primary-600"><Mail className="h-4 w-4" /> francesco.lucignano@gmail.com</a>
               </div>
               <div className="flex gap-3 mt-4 justify-center sm:justify-start">
-                <a href="https://www.linkedin.com/in/francescolucignano84/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary-600 transition-colors"><Linkedin className="h-5 w-5" /></a>
-                <a href="https://github.com/FrankLucs84" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 transition-colors"><Github className="h-5 w-5" /></a>
+                <a aria-label="LinkedIn" href="https://www.linkedin.com/in/francescolucignano84/" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-primary-600 transition-colors"><Linkedin className="h-5 w-5" /></a>
+                <a aria-label="GitHub" href="https://github.com/FrankLucs84" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gray-900 transition-colors"><Github className="h-5 w-5" /></a>
               </div>
             </div>
           </div>

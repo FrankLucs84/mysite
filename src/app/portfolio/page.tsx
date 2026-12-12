@@ -72,6 +72,12 @@ const toolsByCategory = tools.reduce<Record<string, typeof tools>>((acc, tool) =
   return acc
 }, {})
 
+export const metadata = {
+  title: "Competenze e progetti ICT – Francesco Lucignano",
+  description: "Analisi funzionale, processi ERP, project management e gestione del cambiamento nelle aziende.",
+  alternates: { canonical: "https://franklucs84.github.io/mysite/portfolio" },
+}
+
 export default function PortfolioPage() {
   return (
     <div className="min-h-screen bg-gray-50">

@@ -28,6 +28,12 @@ const projects = [
   },
 ]
 
+export const metadata = {
+  title: "Francesco Lucignano – Head of PMO e Business Analyst",
+  description: "Progetti e competenze di Francesco Lucignano in ambito PMO, ICT, automazione e analisi di business.",
+  alternates: { canonical: "https://franklucs84.github.io/mysite/" },
+}
+
 export default function Home() {
   return (
     <div className="overflow-hidden">

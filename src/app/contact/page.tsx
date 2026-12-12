@@ -5,7 +5,6 @@ import { Mail, MapPin, Phone, Linkedin, Github, Send } from 'lucide-react'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitMessage, setSubmitMessage] = useState('')
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -13,14 +12,12 @@ export default function ContactPage() {
     setFormData(prev => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
-    setTimeout(() => {
-      setIsSubmitting(false)
-      setSubmitMessage('Messaggio inviato! Ti risponderò al più presto.')
-      setFormData({ name: '', email: '', subject: '', message: '' })
-    }, 1000)
+    const { name, email, subject, message } = formData
+    const body = [message, '', name, email].join('\r\n')
+    setSubmitMessage('Completa l\'invio nella tua app di posta. Se non si apre, copia il messaggio e scrivi a francesco.lucignano@gmail.com.')
+    window.location.href = 'mailto:francesco.lucignano@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
   }
 
   return (
@@ -41,11 +38,7 @@ export default function ContactPage() {
           <div className="lg:col-span-3 bg-white rounded-xl shadow-sm border border-gray-100 p-8">
             <h2 className="text-xl font-bold text-gray-900 mb-6">Invia un messaggio</h2>
 
-            {submitMessage && (
-              <div className="mb-6 p-4 bg-green-50 border border-green-200 text-green-800 rounded-lg text-sm">
-                {submitMessage}
-              </div>
-            )}
+            <p className="mb-4 text-sm">Prepara una bozza e inviala dalla tua app di posta.</p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -54,7 +47,7 @@ export default function ContactPage() {
                   <input
                     type="text"
                     id="name"
-                    name="name"
+                    name="name" autoComplete="name"
                     value={formData.name}
                     onChange={handleInputChange}
                     required
@@ -67,7 +60,7 @@ export default function ContactPage() {
                   <input
                     type="email"
                     id="email"
-                    name="email"
+                    name="email" autoComplete="email"
                     value={formData.email}
                     onChange={handleInputChange}
                     required
@@ -101,22 +94,18 @@ export default function ContactPage() {
                   required
                   rows={6}
                   placeholder="Scrivi qui il tuo messaggio..."
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-y"
                 />
               </div>
 
               <button
                 type="submit"
-                disabled={isSubmitting}
                 className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? 'Invio in corso...' : (
-                  <>
-                    <Send className="h-4 w-4 mr-2" />
-                    Invia messaggio
-                  </>
-                )}
+                <Send aria-hidden="true" className="h-4 w-4 mr-2" />
+                Apri app di posta
               </button>
+              <p role="status" className="text-sm text-gray-800">{submitMessage}</p>
             </form>
           </div>
 
