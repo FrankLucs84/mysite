@@ -47,7 +47,7 @@ const topics: [RegExp, string][] = [
   [/\b(certific\w*|isipm|pmi|pat)\b/, 'Ha le certificazioni ISIPM-Base, PAT per HelpdeskAdvanced e KNIME Basic Proficiency. È socio PMI.'],
   [/\b(formazione|corsi?|pl 300|coursera)\b/, degree + ' Nel CV indica anche corsi di Data Analytics e Agile Project Management e la preparazione all’esame PL-300.'],
   [education, degree],
-  [/\b(vive|vivi|abita|abiti|citta|residenza|sede|zona|localita|brusciano|di dove|dove si trova|dove sei|proviene)\b/, 'Francesco vive a Brusciano, in provincia di Napoli, in Campania.'],
+  [/\b(vive|vivi|abita|abiti|citta|residenza|sede|zona|localita|quarto|cap|codice postale|indirizzo|di dove|dove si trova|dove sei|proviene)\b/, 'Francesco vive a Quarto (NA), CAP 80010, in Campania.'],
   [/\b(ai act|ia|intelligenza artificiale|nis2|compliance|hitl)\b/, 'Ha introdotto verifiche umane e tracciabilità dei risultati nei progetti di intelligenza artificiale. Ha anche coordinato le attività di adeguamento alla NIS2.'],
   [/\b(sap|erp|magazzino|cedi)\b/, 'Ha analizzato i flussi di magazzino e dei centri di distribuzione, configurato SAP e seguito collaudo e avvio del sistema.'],
   [/\b(sql|power bi|knime|kpi|reporting|dati)\b/, 'Ha usato SQL per monitorare i livelli di servizio e i carichi di lavoro, Power BI e KNIME per analizzare costi logistici e anomalie di fatturazione.'],

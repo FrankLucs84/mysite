@@ -167,7 +167,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-xs text-gray-400 font-medium">Posizione</p>
-                    <p className="text-sm font-medium">Brusciano (NA), Campania, Italia</p>
+                    <p className="text-sm font-medium">80010 Quarto (NA), Campania, Italia</p>
                   </div>
                 </div>
               </div>

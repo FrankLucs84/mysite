@@ -48,7 +48,7 @@ export default function AboutPage() {
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Francesco Lucignano</h1>
               <p className="text-lg text-primary-700 font-medium mb-3">PMO | ICT | Business Analyst</p>
               <div className="flex flex-wrap gap-4 justify-center sm:justify-start text-sm text-gray-500">
-                <span className="flex items-center gap-1"><MapPin className="h-4 w-4" /> Brusciano (NA), Campania</span>
+                <span className="flex items-center gap-1"><MapPin className="h-4 w-4" /> 80010 Quarto (NA), Campania</span>
                 <a href="tel:+393500109024" className="flex items-center gap-1 hover:text-primary-600"><Phone className="h-4 w-4" /> +39 350 010 9024</a>
                 <a href="mailto:francesco.lucignano@gmail.com" className="flex items-center gap-1 hover:text-primary-600"><Mail className="h-4 w-4" /> francesco.lucignano@gmail.com</a>
               </div>
